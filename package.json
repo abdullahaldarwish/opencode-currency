@@ -1,0 +1,43 @@
+{
+  "name": "opencode-currency",
+  "version": "1.0.0",
+  "description": "OpenCode plugin that converts USD amounts in AI responses into your local currency (server + TUI)",
+  "type": "module",
+  "main": "./dist/server.js",
+  "exports": {
+    "./server": {
+      "import": "./dist/server.js"
+    },
+    "./tui": {
+      "import": "./dist/tui.js"
+    }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "engines": {
+    "opencode": ">=0.15.0"
+  },
+  "scripts": {
+    "build": "bun build src/server.ts src/tui.tsx --outdir dist --target node",
+    "prepublishOnly": "bun run build"
+  },
+  "keywords": ["opencode", "plugin", "currency", "exchange-rate", "fx"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abdullahaldarwish/opencode-currency.git"
+  },
+  "homepage": "https://github.com/abdullahaldarwish/opencode-currency#readme",
+  "bugs": {
+    "url": "https://github.com/abdullahaldarwish/opencode-currency/issues"
+  },
+  "peerDependencies": {
+    "@opencode-ai/plugin": ">=1.0.0"
+  },
+  "devDependencies": {
+    "@opencode-ai/plugin": "^1.0.0",
+    "@opentui/solid": "*",
+    "solid-js": "1.9.12",
+    "@types/node": "*",
+    "typescript": "^5.0.0"
+  }
+}
